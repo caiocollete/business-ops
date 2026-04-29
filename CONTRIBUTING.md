@@ -19,7 +19,9 @@ Leia nesta ordem:
 - Prefira configuracao em `config/` a constantes no codigo.
 - Se mudar scoring, atualize `config/scoring.yml`.
 - Se mudar discovery, atualize `config/sources.yml` ou o `TrendHunterAgent`.
+- Se adicionar uma nova fonte live, implemente um adaptador em `src/agents/source_adapters.py`.
 - Se alterar comportamento observavel da CLI, atualize o `README.md`.
+- Nao use seed, mock ou dados sinteticos no fluxo principal da CLI.
 
 ## Como validar alteracoes
 

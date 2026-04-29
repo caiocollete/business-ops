@@ -23,5 +23,5 @@ class ValidationAgent:
         opportunity.growth_score = round(score, 2)
         opportunity.traction_level = traction_level
         opportunity.evidence_summary = "; ".join(opportunity.growth_signals[:4]) or "No strong evidence collected."
-        opportunity.sources.extend(["seed:growth_signals", "seed:known_customers"])
+        opportunity.sources.extend(["heuristic:growth_scoring", "heuristic:customer_bonus"])
         return opportunity

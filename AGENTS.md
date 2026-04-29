@@ -16,6 +16,7 @@ Novos contribuidores precisam conseguir entender o fluxo olhando primeiro para `
 - Salve artefatos de execucao em `data/`.
 - Cite claramente quando uma fonte for seed local e quando for fonte externa real.
 - Se mudar comportamento do usuario final, atualize a documentacao correspondente.
+- O runtime principal nao pode usar seed, mock ou dados sinteticos.
 
 ## Fluxo esperado
 

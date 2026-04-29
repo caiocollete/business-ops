@@ -1,0 +1,27 @@
+{
+  "name": "business-ops",
+  "version": "1.0.0",
+  "description": "CLI MVP para descobrir oportunidades de SaaS e micro SaaS com tracao em mercados externos e baixa presenca no pais-alvo.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caiocollete/business-ops.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/caiocollete/business-ops/issues"
+  },
+  "homepage": "https://github.com/caiocollete/business-ops#readme",
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}

@@ -26,5 +26,5 @@ class CountryGapAgent:
             if signal_count == 0
             else "Local presence signals: " + ", ".join(opportunity.local_presence_signals)
         )
-        opportunity.sources.append(f"seed:country_gap:{opportunity.target_country}")
+        opportunity.sources.append(f"heuristic:country_gap:{opportunity.target_country}")
         return opportunity

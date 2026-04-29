@@ -2,21 +2,45 @@ sources:
   - name: Product Hunt
     type: directory
     enabled: true
+    mode: live
+    adapter: product_hunt
+    limit: 12
   - name: G2
     type: directory
     enabled: true
+    mode: live
+    adapter: g2
+    limit: 12
   - name: Capterra
     type: directory
-    enabled: true
+    enabled: false
+    mode: planned
   - name: Indie Hackers
     type: community
-    enabled: true
+    enabled: false
+    mode: planned
   - name: Hacker News
     type: community
     enabled: true
+    mode: live
+    adapter: hacker_news
+    limit: 10
   - name: Reddit
     type: community
     enabled: true
+    mode: live
+    adapter: reddit
+    limit: 10
+  - name: Y Combinator
+    type: directory
+    enabled: true
+    mode: live
+    adapter: y_combinator
+    limit: 10
+  - name: Seed dataset
+    type: local
+    enabled: false
+    mode: fixture
 
 seed_companies:
   - name: VectorFlow

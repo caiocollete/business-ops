@@ -11,6 +11,7 @@ Codex deve tratar `requisitos.md` como especificacao principal.
 - Preservar a capacidade de evoluir de seed local para fontes reais.
 - Garantir que cada execucao gere relatorio, CSV, historico e log.
 - Manter o repositorio claro para quem chega sem contexto previo.
+- Nunca gerar saida de runtime com dados seed, mock ou sinteticos.
 
 ## Convencoes
 

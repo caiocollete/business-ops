@@ -2,7 +2,13 @@
 
 ## Visao geral
 
-O Business Ops foi desenhado como um pipeline simples e modular. Cada etapa tem uma responsabilidade clara, o que facilita substituir heuristicas locais por integracoes reais depois.
+O SaaS Gap Agent foi desenhado como um pipeline simples e modular. Cada etapa tem uma responsabilidade clara, o que facilita substituir heuristicas locais por integracoes reais depois.
+
+Regra operacional atual:
+
+- o runtime so pode usar fontes reais;
+- seed e dados sinteticos nao podem entrar no pipeline principal;
+- se as fontes reais nao responderem, a execucao falha.
 
 ## Fluxo
 
@@ -29,9 +35,16 @@ CLI
 
 ### `src/agents/trend_hunter.py`
 
-- filtra a base seed por nicho;
+- coordena discovery apenas em modo `live`;
+- usa `src/agents/source_adapters.py` para fontes reais;
 - aplica filtros de mercado, modelo de negocio e ticket;
-- cria os objetos `Opportunity`.
+- deduplica candidatos antes do scoring.
+
+### `src/agents/source_adapters.py`
+
+- implementa adaptadores live por fonte;
+- registra sucesso, falha ou skip por fonte;
+- converte respostas externas para o modelo `Opportunity`.
 
 ### `src/agents/validation_agent.py`
 
@@ -81,13 +94,15 @@ Controla:
 Controla:
 
 - fontes habilitadas;
-- base seed offline usada pelo MVP atual.
+- modo de cada fonte (`live`, `fixture`, `planned`);
+- adaptador associado;
+- fixtures locais mantidas apenas para referencia e desenvolvimento, nunca para runtime.
 
 ## Evolucao esperada
 
 As extensoes mais naturais do projeto sao:
 
-1. trocar a seed local por adaptadores de fontes reais;
+1. ampliar cobertura para `Capterra` e `Indie Hackers`;
 2. adicionar validacao externa por provider;
 3. persistir snapshots mais ricos das oportunidades;
 4. introduzir testes por agente;

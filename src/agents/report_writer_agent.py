@@ -6,7 +6,7 @@ from src.core.models import Opportunity
 
 
 class ReportWriterAgent:
-    def render(self, opportunities: list[Opportunity], params: dict[str, str]) -> str:
+    def render(self, opportunities: list[Opportunity], params: dict[str, object]) -> str:
         lines: list[str] = []
         lines.append("# SaaS Gap Report")
         lines.append("")
@@ -14,10 +14,19 @@ class ReportWriterAgent:
         lines.append("")
         lines.append(f"- Target country: {params['target_country']}")
         lines.append(f"- Niche: {params['niche']}")
+        lines.append(f"- Source mode: {params.get('source_mode', 'hybrid')}")
         lines.append(f"- Opportunities analyzed: {len(opportunities)}")
         if opportunities:
             avg_score = round(mean(item.final_score for item in opportunities), 2)
             lines.append(f"- Average final score: {avg_score}")
+        source_runs = params.get("source_runs", [])
+        if source_runs:
+            lines.append("- Source summary:")
+            for run in source_runs:
+                if isinstance(run, dict):
+                    lines.append(
+                        f"  - {run['name']}: {run['status']} ({run['count']}) - {run['detail']}"
+                    )
         lines.append("")
         lines.append("## Top 3 Opportunities")
         lines.append("")

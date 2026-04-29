@@ -13,3 +13,5 @@ data/reports/*.md
 !data/processed/.gitkeep
 !data/history/.gitkeep
 !data/logs/.gitkeep
+
+node_modules/

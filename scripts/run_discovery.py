@@ -22,9 +22,10 @@ from src.core.storage import ensure_runtime_dirs, load_history, make_run_id, sav
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Business Ops CLI")
+    parser = argparse.ArgumentParser(description="SaaS Gap Agent CLI")
     parser.add_argument("--target-country")
     parser.add_argument("--source-markets", default="")
+    parser.add_argument("--source-mode", choices=["live"], default="live")
     parser.add_argument("--niche")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--business-model", default="")
@@ -56,6 +57,8 @@ def validate_args(args: argparse.Namespace) -> None:
         raise SystemExit("--niche is required when --resume is not used")
     if args.limit <= 0:
         raise SystemExit("--limit must be a positive integer")
+    if args.source_mode != "live":
+        raise SystemExit("Only --source-mode live is supported. Fake data execution is disabled.")
 
 
 def find_history_file(history_dir: Path, resume: str) -> Path:
@@ -103,6 +106,7 @@ def run_pipeline(args: argparse.Namespace) -> dict:
         "target_country": args.target_country,
         "niche": args.niche,
         "language": args.language,
+        "source_mode": args.source_mode,
     }
 
     logging.info("Running discovery pipeline")
@@ -112,15 +116,25 @@ def run_pipeline(args: argparse.Namespace) -> dict:
     opportunity_agent = OpportunityAgent(scoring_config)
     report_writer = ReportWriterAgent()
 
-    opportunities = trend_hunter.discover(
+    opportunities, source_runs = trend_hunter.discover(
         niche=args.niche,
         target_country=args.target_country,
         source_markets=source_markets,
         limit=args.limit,
         business_models=business_models,
         tickets=tickets,
+        source_mode=args.source_mode,
     )
+    params["source_runs"] = [
+        {"name": run.name, "status": run.status, "detail": run.detail, "count": run.count}
+        for run in source_runs
+    ]
     logging.info("Discovered %s opportunities", len(opportunities))
+    if not opportunities:
+        raise SystemExit(
+            "No live opportunities were found. Check network access, enabled sources, and required API tokens. "
+            "The CLI does not fall back to seed or synthetic data."
+        )
 
     enriched = []
     for opportunity in opportunities:
@@ -144,10 +158,12 @@ def run_pipeline(args: argparse.Namespace) -> dict:
         "target_country": args.target_country,
         "niche": args.niche,
         "language": args.language,
+        "source_mode": args.source_mode,
         "report_path": str(report_path),
         "csv_path": str(csv_path),
         "log_path": str(log_path),
         "opportunity_count": len(enriched),
+        "source_runs": params["source_runs"],
         "top_opportunities": [
             {
                 "name": item.name,
