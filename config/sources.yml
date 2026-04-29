@@ -1,0 +1,338 @@
+sources:
+  - name: Product Hunt
+    type: directory
+    enabled: true
+  - name: G2
+    type: directory
+    enabled: true
+  - name: Capterra
+    type: directory
+    enabled: true
+  - name: Indie Hackers
+    type: community
+    enabled: true
+  - name: Hacker News
+    type: community
+    enabled: true
+  - name: Reddit
+    type: community
+    enabled: true
+
+seed_companies:
+  - name: VectorFlow
+    website: https://vectorflow.example
+    origin_country: United States
+    category: AI sales enablement
+    niche_tags:
+      - ai
+      - b2b
+      - sales
+    description: AI copilots for outbound sales teams.
+    problem_solved: Personalizes outbound prospecting at scale.
+    target_audience: SMB and mid-market sales teams.
+    business_model: b2b_saas
+    ticket: mid_ticket
+    price_estimate: USD 99-499 per month
+    launched_year: 2024
+    growth_signals:
+      - Recent Product Hunt launch
+      - Active LinkedIn hiring
+      - Strong weekly feature releases
+    known_customers:
+      - Agencies
+      - SaaS startups
+    local_presence:
+      Brazil: []
+    source_markets:
+      - United States
+  - name: BriefBridge
+    website: https://briefbridge.example
+    origin_country: United Kingdom
+    category: AI client onboarding
+    niche_tags:
+      - ai
+      - b2b
+      - agency
+    description: Automates client intake and project briefing.
+    problem_solved: Reduces manual briefing work for service teams.
+    target_audience: Agencies and consultancies.
+    business_model: micro_saas
+    ticket: low_ticket
+    price_estimate: USD 29-99 per month
+    launched_year: 2023
+    growth_signals:
+      - Growing Capterra reviews
+      - Founder active on X
+      - Partnership announcements
+    known_customers:
+      - Creative agencies
+    local_presence:
+      Brazil:
+        - English-only website
+    source_markets:
+      - United Kingdom
+  - name: CallScribe AI
+    website: https://callscribe.example
+    origin_country: United States
+    category: AI conversation intelligence
+    niche_tags:
+      - ai
+      - b2b
+      - sales
+      - support
+    description: Records, transcribes and scores customer calls.
+    problem_solved: Improves coaching and QA for customer-facing teams.
+    target_audience: Sales and support leaders.
+    business_model: b2b_saas
+    ticket: enterprise
+    price_estimate: Custom enterprise pricing
+    launched_year: 2022
+    growth_signals:
+      - Enterprise case studies
+      - Review growth on G2
+      - Increasing headcount
+      - New integrations
+    known_customers:
+      - BPOs
+      - SaaS support teams
+    local_presence:
+      Brazil:
+        - No local pricing
+    source_markets:
+      - United States
+  - name: LedgerLens
+    website: https://ledgerlens.example
+    origin_country: Europe
+    category: AI finance ops
+    niche_tags:
+      - ai
+      - b2b
+      - finance
+    description: Reconciles invoices and categorizes spend automatically.
+    problem_solved: Cuts finance ops time for SMB back offices.
+    target_audience: Finance managers and operators.
+    business_model: b2b_saas
+    ticket: mid_ticket
+    price_estimate: USD 149-699 per month
+    launched_year: 2024
+    growth_signals:
+      - VC pre-seed funding
+      - Newsletter mentions
+      - Product updates
+    known_customers:
+      - Tech SMBs
+    local_presence:
+      Brazil: []
+    source_markets:
+      - Europe
+  - name: ShopSignal
+    website: https://shopsignal.example
+    origin_country: United States
+    category: AI ecommerce analytics
+    niche_tags:
+      - ai
+      - b2b
+      - ecommerce
+      - analytics
+    description: Detects revenue leaks in ecommerce funnels.
+    problem_solved: Shows why carts and campaigns lose conversion.
+    target_audience: DTC operators and growth teams.
+    business_model: micro_saas
+    ticket: mid_ticket
+    price_estimate: USD 79-299 per month
+    launched_year: 2023
+    growth_signals:
+      - Strong AppSumo uptake
+      - Community buzz on Reddit
+      - SEO growth
+    known_customers:
+      - Shopify brands
+    local_presence:
+      Brazil:
+        - No Brazilian content
+    source_markets:
+      - United States
+  - name: QueuePilot
+    website: https://queuepilot.example
+    origin_country: United Kingdom
+    category: AI support operations
+    niche_tags:
+      - ai
+      - b2b
+      - support
+    description: Prioritizes support tickets using revenue and churn signals.
+    problem_solved: Helps support teams focus on the most critical tickets.
+    target_audience: Customer support managers.
+    business_model: b2b_saas
+    ticket: mid_ticket
+    price_estimate: USD 99-399 per month
+    launched_year: 2024
+    growth_signals:
+      - Fast roadmap shipping
+      - Integration launches
+      - Positive early reviews
+    known_customers:
+      - SaaS support teams
+    local_presence:
+      Brazil: []
+    source_markets:
+      - United Kingdom
+  - name: HireGraph
+    website: https://hiregraph.example
+    origin_country: Europe
+    category: AI recruiting workflow
+    niche_tags:
+      - ai
+      - b2b
+      - hr
+    description: Screens inbound applicants and drafts recruiter follow-ups.
+    problem_solved: Reduces recruiter workload in high-volume hiring.
+    target_audience: Recruiting teams and HR ops.
+    business_model: micro_saas
+    ticket: low_ticket
+    price_estimate: USD 39-199 per month
+    launched_year: 2023
+    growth_signals:
+      - Organic search lift
+      - Community referrals
+      - New ATS integrations
+    known_customers:
+      - Staffing firms
+    local_presence:
+      Brazil:
+        - No local entity
+    source_markets:
+      - Europe
+  - name: InsightForge
+    website: https://insightforge.example
+    origin_country: United States
+    category: AI product analytics
+    niche_tags:
+      - ai
+      - b2b
+      - analytics
+    description: Converts product usage data into plain-language insights.
+    problem_solved: Makes product analytics accessible to non-analysts.
+    target_audience: Product teams and founders.
+    business_model: b2b_saas
+    ticket: enterprise
+    price_estimate: Usage-based enterprise pricing
+    launched_year: 2021
+    growth_signals:
+      - Strong G2 momentum
+      - Named customers
+      - Founder conference circuit
+      - Large integration ecosystem
+    known_customers:
+      - Series B SaaS companies
+      - Product-led startups
+    local_presence:
+      Brazil:
+        - English-only docs
+        - No BRL pricing
+    source_markets:
+      - United States
+  - name: ContractMint
+    website: https://contractmint.example
+    origin_country: United States
+    category: AI contract operations
+    niche_tags:
+      - ai
+      - b2b
+      - legal
+    description: Drafts and redlines standard B2B agreements.
+    problem_solved: Speeds up repetitive legal ops work.
+    target_audience: Legal ops and founders.
+    business_model: b2b_saas
+    ticket: enterprise
+    price_estimate: Custom pricing
+    launched_year: 2022
+    growth_signals:
+      - Accelerating partner channel
+      - New security certifications
+      - Review growth
+    known_customers:
+      - Tech companies
+    local_presence:
+      Brazil:
+        - Regulatory adaptation required
+    source_markets:
+      - United States
+  - name: PersonaPatch
+    website: https://personapatch.example
+    origin_country: United Kingdom
+    category: AI CRM enrichment
+    niche_tags:
+      - ai
+      - b2b
+      - sales
+      - analytics
+    description: Enriches CRM records with intent and segmentation signals.
+    problem_solved: Improves lead routing and campaign targeting.
+    target_audience: Revenue operations teams.
+    business_model: micro_saas
+    ticket: mid_ticket
+    price_estimate: USD 59-249 per month
+    launched_year: 2024
+    growth_signals:
+      - Founder-led distribution growth
+      - Recent marketplace launch
+      - Strong landing page conversion
+    known_customers:
+      - RevOps consultants
+    local_presence:
+      Brazil: []
+    source_markets:
+      - United Kingdom
+  - name: OpsBeacon
+    website: https://opsbeacon.example
+    origin_country: Europe
+    category: AI workflow monitoring
+    niche_tags:
+      - ai
+      - b2b
+      - operations
+      - analytics
+    description: Flags broken workflows and SLA risks across SaaS tools.
+    problem_solved: Gives operators early warning before issues hit revenue.
+    target_audience: Operations and RevOps teams.
+    business_model: b2b_saas
+    ticket: enterprise
+    price_estimate: USD 1200+ per month
+    launched_year: 2023
+    growth_signals:
+      - Analyst mentions
+      - Partner webinars
+      - Expanding integration catalog
+    known_customers:
+      - Mid-market SaaS companies
+    local_presence:
+      Brazil:
+        - No Portuguese content
+    source_markets:
+      - Europe
+  - name: DemoSprint
+    website: https://demosprint.example
+    origin_country: United States
+    category: AI demo automation
+    niche_tags:
+      - ai
+      - b2b
+      - sales
+    description: Generates tailored product demos from buyer persona input.
+    problem_solved: Shortens pre-sales cycles and reduces demo prep time.
+    target_audience: Sales engineers and AEs.
+    business_model: micro_saas
+    ticket: low_ticket
+    price_estimate: USD 49-149 per month
+    launched_year: 2025
+    growth_signals:
+      - Viral launch
+      - Waitlist growth
+      - Frequent product updates
+    known_customers:
+      - Small SaaS teams
+    local_presence:
+      Brazil: []
+    source_markets:
+      - United States

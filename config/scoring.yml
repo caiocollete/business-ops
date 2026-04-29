@@ -1,0 +1,32 @@
+weights:
+  growth_score: 0.30
+  country_gap_score: 0.30
+  local_market_pain: 0.20
+  ease_of_entry: 0.10
+  revenue_potential: 0.10
+
+thresholds:
+  low: 0
+  medium: 40
+  high: 60
+  very_high: 80
+
+heuristics:
+  local_market_pain:
+    ai: 85
+    sales: 78
+    support: 74
+    analytics: 70
+    hr: 66
+    ecommerce: 72
+    default: 60
+  ease_of_entry:
+    micro_saas: 80
+    b2b_saas: 65
+    enterprise: 45
+    default: 55
+  revenue_potential:
+    low_ticket: 45
+    mid_ticket: 70
+    enterprise: 90
+    default: 60

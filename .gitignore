@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+.DS_Store
+
+data/logs/*.log
+data/history/*.json
+data/processed/*.csv
+
+# Keep the reports directory, but avoid committing generated runs by default.
+data/reports/*.md
+!data/reports/.gitkeep
+!data/processed/.gitkeep
+!data/history/.gitkeep
+!data/logs/.gitkeep
